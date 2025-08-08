@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Funções Hash Criptográficas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Funções Hash Criptográficas: Conceitos</h1>
+    <p>Estudo prático de MD5, SHA-1, SHA-256 e SHA-512 utilizando Node.js.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="content">
+        <article>
+          <h3>1. MD5 (Message-Digest Algorithm 5)</h3>
+          <h4>Funcionamento</h4>
+          <p>
+            O MD5 processa mensagens em blocos de 512 bits, aplicando uma sequência de transformações para gerar um hash de <strong>128 bits</strong>.
+          </p>
+          <h4>Nível de Segurança</h4>
+          <p>
+            Atualmente é <strong>inseguro e obsoleto</strong>, pois está sujeito a <strong>colisões</strong> — quando duas entradas diferentes produzem o mesmo hash — tornando-o inadequado para sistemas modernos.
+          </p>
+        </article>
+
+        <article>
+          <h3>2. SHA-1 (Secure Hash Algorithm 1)</h3>
+          <h4>Funcionamento</h4>
+          <p>
+            Gera um hash de <strong>160 bits</strong> por meio de um algoritmo mais robusto que o MD5.
+          </p>
+          <h4>Nível de Segurança</h4>
+          <p>
+            Também é considerado <strong>inseguro</strong>. Desde 2017, após um ataque de colisão comprovado pelo Google, seu uso é desaconselhado em novas aplicações.
+          </p>
+        </article>
+
+        <article>
+          <h3>3. SHA-256 e SHA-512 (Secure Hash Algorithm 2)</h3>
+          <h4>Funcionamento</h4>
+          <p>
+            Integrantes da família SHA-2, geram hashes de <strong>256 bits</strong> e <strong>512 bits</strong>. A diferença principal está no tamanho do resultado e na velocidade: em sistemas de 64 bits, o SHA-512 costuma ser mais rápido.
+          </p>
+          <h4>Importância Atual</h4>
+          <p>
+            São amplamente confiáveis e utilizados em aplicações críticas, incluindo <strong>assinaturas digitais</strong> e <strong>blockchain</strong> (por exemplo, no Bitcoin).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="content">
+        <h3>1. Usando o módulo <code>crypto</code></h3>
+        <p>
+          O módulo <code>crypto</code> do Node.js oferece suporte a diversos algoritmos, incluindo MD5, SHA-1, SHA-256 e SHA-512. 
+          É essencial escolher opções modernas e seguras (como SHA-256 e SHA-512) para evitar vulnerabilidades. 
+          Lembre-se: estar disponível não significa ser seguro.
+        </p>
+        <h3>2. Exemplos Práticos</h3>
+        <p>A seguir, exemplos de código para cada algoritmo:</p>
+
+        <article>
+          <h4>Hash com MD5</h4>
+          <pre><code>
+const crypto = require('crypto');
+const textoOriginal = 'Criptografia é fascinante.';
+const hash = crypto.createHash('md5').update(textoOriginal).digest('hex');
+console.log(`O hash MD5 para "${textoOriginal}" é: ${hash}`);
+          </code></pre>
+        </article>
+
+        <article>
+          <h4>Hash com SHA-1</h4>
+          <pre><code>
+const crypto = require('crypto');
+const textoOriginal = 'Segurança da informação é prioridade.';
+const hash = crypto.createHash('sha1').update(textoOriginal).digest('hex');
+console.log(`O hash SHA-1 para "${textoOriginal}" é: ${hash}`);
+          </code></pre>
+        </article>
+
+        <article>
+          <h4>Hash com SHA-256</h4>
+          <pre><code>
+const crypto = require('crypto');
+const textoOriginal = 'Minha senha secreta 123';
+const hash = crypto.createHash('sha256').update(textoOriginal).digest('hex');
+console.log(`O hash SHA-256 para "${textoOriginal}" é: ${hash}`);
+          </code></pre>
+        </article>
+
+        <article>
+          <h4>Hash com SHA-512</h4>
+          <pre><code>
+const crypto = require('crypto');
+const textoOriginal = 'Blockchain e criptomoedas dependem de hashes robustos.';
+const hash = crypto.createHash('sha512').update(textoOriginal).digest('hex');
+console.log(`O hash SHA-512 para "${textoOriginal}" é: ${hash}`);
+          </code></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Projeto de Criptografia - Vitória</p>
+  </footer>
+</body>
+</html>
